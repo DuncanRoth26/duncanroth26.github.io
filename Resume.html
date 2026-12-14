@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup: character set and mobile-friendly scaling -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duncan Roth | Resume</title>
+  <!-- Note: the banner shows DUNCAN; the full name stays in the title and footer for search engines -->
+  <meta name="description" content="Duncan Roth, retail store manager and aspiring programmer in Springfield, Missouri.">
+
+  <style>
+    /* ===== 1. Color and spacing variables (change these to restyle the whole page) ===== */
+    :root {
+      --black: #020202;     /* banner and headings, matched to the photo background so there is no visible edge */
+      --white: #ffffff;
+      --light: #f4f4f4;     /* page background */
+      --gray: #6b6b6b;      /* secondary text (passes contrast on light gray) */
+      --line: #d0d0d0;      /* thin dividers */
+      --text: #1a1a1a;      /* body text */
+      --radius: 4px;        /* subtle corners for a sharper, classic look */
+    }
+
+    /* ===== 2. Reset and base styles ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--black); }
+
+    /* Keeps content from stretching too wide on big screens */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* ===== 3. Hero: black banner, text left, portrait right (matches the cover photo) ===== */
+    .hero { background: var(--black); color: var(--white); }
+    .hero .container {
+      display: flex;                 /* puts text and photo side by side */
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      min-height: 420px;
+    }
+    .hero-text { padding: 3rem 0; }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;  /* thin, classic serif */
+      font-weight: 400;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      letter-spacing: .4em;          /* wide spacing, like D U N C A N */
+    }
+    .hero .tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .95rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;     /* CSS makes it capitals, so the HTML stays readable */
+      margin: .75rem 0 1.75rem;
+    }
+    .hero .location { font-size: .85rem; letter-spacing: .1em; opacity: .75; margin-bottom: 1.25rem; }
+    .headshot {
+      width: 360px;
+      max-width: 45%;
+      align-self: flex-end;          /* photo sits on the bottom edge of the banner */
+      display: block;
+    }
+    /* On phones, stack the photo above the text */
+    @media (max-width: 700px) {
+      .hero .container { flex-direction: column-reverse; text-align: center; min-height: 0; }
+      .headshot { max-width: 70%; align-self: center; margin-top: 2rem; }
+      .hero-text { padding-top: 1rem; }
+    }
+
+    /* ===== 4. Buttons ===== */
+    .btn {
+      display: inline-block;
+      padding: .75rem 1.5rem;
+      margin: .35rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: .85rem;
+      text-decoration: none;
+      transition: transform .15s;
+    }
+    .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+    .btn-primary { background: var(--white); color: var(--black); }  /* black on white = top contrast */
+    .btn-outline { border: 2px solid #fff; color: #fff; }
+
+    /* ===== 5. Content sections ===== */
+    section { padding: 2.5rem 0; }
+    h2 {
+      color: var(--black);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--black);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    /* Each job is a white "card" */
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .card h3 { color: var(--black); }
+    .card .meta { color: var(--gray); font-size: .9rem; margin-bottom: .5rem; }
+    .card ul { padding-left: 1.2rem; }
+
+    /* Skills shown as little "pills" that wrap onto new lines */
+    .skills { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+    .skills li {
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--black);
+      padding: .4rem .9rem;
+      border-radius: 999px;
+      font-size: .9rem;
+    }
+
+    /* ===== 6. Footer ===== */
+    footer { text-align: center; padding: 2rem 0; color: var(--gray); font-size: .85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO: first thing a recruiter sees ===== -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <h1>DUNCAN</h1>
+        <p class="tagline">AT&amp;T Store Manager · HTML &amp; CSS Certified</p>
+        <p class="location">Springfield, Missouri area</p>
+        <a class="btn btn-primary" href="mailto:Duncanroth20@gmail.com">Email Me</a>
+        <!-- Download button is hidden until resume.pdf exists in this folder.
+             To turn it on, delete the comment markers around the next line. -->
+        <!-- <a class="btn btn-outline" href="resume.pdf" download>Download Resume</a> -->
+      </div>
+      <!-- Portrait: keep headshot.jpg in the same folder as this file -->
+      <img class="headshot" src="headshot.jpg" alt="Black-and-white portrait of Duncan Roth">
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I lead a sales team at an AT&amp;T store, where I keep compliance and metrics at a high
+        standard and coach my reps to hit their goals. I'm certified in HTML and CSS and working
+        toward a computer science degree, bringing the same leadership and drive into programming.
+      </p>
+    </section>
+
+    <!-- ===== EXPERIENCE: most recent first ===== -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article class="card">
+        <h3>Store Manager</h3>
+        <p class="meta">AT&amp;T, Nixa, MO</p>
+        <ul>
+          <li>Lead a team of 2–3 sales reps while hitting personal sales goals</li>
+          <li>Train new hires, run daily huddles focused on teamwork and attitude</li>
+          <li>Conduct sales observations, coaching, and accountability conversations</li>
+          <li>Host off-site events at a local baseball field while keeping in-store sales going</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Retail Sales Consultant</h3>
+        <p class="meta">AT&amp;T</p>
+        <ul>
+          <li>Helped customers find the right devices and plans</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Closing Expert, promoted to Asset Protection</h3>
+        <ul>
+          <li>Backed up every task in the store and kept shelves faced and organized</li>
+          <li>Promoted to Asset Protection to prevent merchandise loss</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Server &amp; Host</h3>
+        <p class="meta">Olive Garden (Server) · Red Lobster (Host)</p>
+        <ul>
+          <li>Delivered fast, friendly service in high-volume restaurants</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>HTML (certified)</li>
+        <li>CSS (certified)</li>
+        <li>Team Leadership</li>
+        <li>Sales Coaching</li>
+        <li>Training &amp; Onboarding</li>
+        <li>Compliance &amp; Metrics</li>
+        <li>Customer Service</li>
+        <li>Loss Prevention</li>
+      </ul>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="card">
+        <h3>Computer Science (in progress)</h3>
+        <p class="meta">Springfield, MO</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <!-- Year updates itself with a tiny bit of JavaScript -->
+    &copy; <span id="year"></span> Duncan Roth
+  </footer>
+
+  <script>
+    // Put the current year in the footer automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
